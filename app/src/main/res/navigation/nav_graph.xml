@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/firstLoadingFragment">
+
+    <fragment
+        android:id="@+id/firstLoadingFragment"
+        android:name="com.example.sconn.FirstLoadingFragment">
+
+        <action
+            android:id="@+id/action_firstLoadingFragment_to_loginFragment"
+            app:destination="@id/loginFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.sconn.LoginFragment">
+
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment"/>
+
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.sconn.RegisterFragment">
+
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.sconn.HomeFragment"/>
+
+    <fragment
+        android:id="@+id/addSessionFragment"
+        android:name="com.example.sconn.AddSessionFragment">
+
+        <action
+            android:id="@+id/action_addSessionFragment_to_sessionPlaceFragment"
+            app:destination="@id/sessionPlaceFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/sessionPlaceFragment"
+        android:name="com.example.sconn.SessionPlaceFragment">
+
+        <action
+            android:id="@+id/action_sessionPlaceFragment_to_addSessionFragment"
+            app:destination="@id/addSessionFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.sconn.ProfileFragment"/>
+
+    <fragment
+        android:id="@+id/partnerListFragment"
+        android:name="com.example.sconn.PartnerListFragment"/>
+
+</navigation>
