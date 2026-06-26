@@ -144,6 +144,7 @@
 
                 <!-- Partner Card 1: Alex Rivera -->
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPartner1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
@@ -192,14 +193,16 @@
                             app:layout_constraintTop_toTopOf="parent">
 
                             <TextView
+                                android:id="@+id/tvName1"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/name_alex"
                                 android:textColor="@color/black"
                                 android:textSize="18sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                android:text="@string/name_alex"/>
 
                             <TextView
+                                android:id="@+id/tvSchool1"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -208,6 +211,7 @@
                                 android:textSize="13sp" />
 
                             <TextView
+                                android:id="@+id/tvMajor1"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/major_economics"
@@ -280,6 +284,7 @@
                         </LinearLayout>
 
                         <Button
+                            android:id="@+id/btnRequestAlex"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:layout_marginTop="16dp"
@@ -296,6 +301,7 @@
 
                 <!-- Partner Card 2: Elena Chen -->
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPartner2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
@@ -344,6 +350,7 @@
                             app:layout_constraintTop_toTopOf="parent">
 
                             <TextView
+                                android:id="@+id/tvName2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/name_elena"
@@ -352,6 +359,7 @@
                                 android:textStyle="bold" />
 
                             <TextView
+                                android:id="@+id/tvSchool2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -360,6 +368,7 @@
                                 android:textSize="13sp" />
 
                             <TextView
+                                android:id="@+id/tvMajor2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/major_mathematics"
@@ -423,6 +432,7 @@
                         </LinearLayout>
 
                         <Button
+                            android:id="@+id/btnRequestElena"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:layout_marginTop="16dp"
@@ -439,6 +449,7 @@
 
                 <!-- Partner Card 3: Jordan Smith -->
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardPartner3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
@@ -487,6 +498,7 @@
                             app:layout_constraintTop_toTopOf="parent">
 
                             <TextView
+                                android:id="@+id/tvName3"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/name_jordan"
@@ -495,6 +507,7 @@
                                 android:textStyle="bold" />
 
                             <TextView
+                                android:id="@+id/tvSchool3"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -503,6 +516,7 @@
                                 android:textSize="13sp" />
 
                             <TextView
+                                android:id="@+id/tvMajor3"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@string/major_physics"
@@ -566,6 +580,7 @@
                         </LinearLayout>
 
                         <Button
+                            android:id="@+id/btnRequestJordan"
                             android:layout_width="match_parent"
                             android:layout_height="50dp"
                             android:layout_marginTop="16dp"

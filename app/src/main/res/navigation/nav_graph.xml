@@ -65,4 +65,17 @@
         android:id="@+id/partnerListFragment"
         android:name="com.example.sconn.PartnerListFragment"/>
 
+    <fragment
+        android:id="@+id/settingProfileFragment"
+        android:name="com.example.sconn.SettingProfileFragment" />
+
+    <fragment
+        android:id="@+id/notifikasiFragment"
+        android:name="com.example.sconn.NotifikasiFragment" />
+
+    <fragment
+        android:id="@+id/myStudySessionFragment"
+        android:name="com.example.sconn.MyStudySessionFragment"
+        android:label="MyStudySession" />
+
 </navigation>

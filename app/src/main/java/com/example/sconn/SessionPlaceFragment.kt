@@ -9,7 +9,6 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.sconn.databaseLite.DatabaseHelper
 import com.example.sconn.databinding.FragmentSessionPlaceBinding
-import androidx.navigation.ui.setupWithNavController
 
 class SessionPlaceFragment : Fragment() {
     private var _binding: FragmentSessionPlaceBinding? = null
@@ -30,7 +29,25 @@ class SessionPlaceFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        binding.bottomNav.setupWithNavController(findNavController())
+        binding.navHome.setOnClickListener {
+            findNavController().navigate(R.id.homeFragment)
+        }
+
+        binding.navPartners.setOnClickListener {
+            findNavController().navigate(R.id.partnerListFragment)
+        }
+
+        binding.navPlaces.setOnClickListener {
+            // Sedang berada di halaman Session Place
+        }
+
+        binding.navAlerts.setOnClickListener {
+            findNavController().navigate(R.id.notifikasiFragment)
+        }
+
+        binding.navProfile.setOnClickListener {
+            findNavController().navigate(R.id.profileFragment)
+        }
 
         setupRecyclerView()
         loadSessions()
