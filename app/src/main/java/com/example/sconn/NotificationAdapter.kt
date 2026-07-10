@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import android.content.Context
 import com.example.sconn.databaseLite.DatabaseHelper
+import android.net.Uri
 
 class NotificationAdapter(
     private val notifications: MutableList<NotificationModel>
@@ -60,9 +61,18 @@ class NotificationAdapter(
 
         val notification = notifications[position]
 
-        holder.ivAvatar.setImageResource(
-            notification.imageRes
-        )
+        if (!notification.photoPath.isNullOrEmpty()) {
+
+            holder.ivAvatar.setImageURI(
+                Uri.parse(notification.photoPath)
+            )
+
+        } else {
+
+            holder.ivAvatar.setImageResource(
+                notification.imageRes
+            )
+        }
 
         holder.tvTitle.text = notification.message
         holder.tvTime.text = notification.time

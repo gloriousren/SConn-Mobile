@@ -12,9 +12,12 @@ import com.example.sconn.databaseLite.DatabaseHelper
 
 class SessionAdapter(
     private var sessions: List<Session>,
-    private val showJoinButton: Boolean = true
-) :
-    RecyclerView.Adapter<SessionAdapter.SessionViewHolder>() {
+    private val sessionType: String = "EXPLORE",
+    private val onEditClicked: ((Session) -> Unit)? = null,
+    private val onDeleteClicked: ((Session) -> Unit)? = null,
+    private val onDetailsClicked: ((Session) -> Unit)? = null,
+    private val onLeaveClicked: ((Session) -> Unit)? = null
+) : RecyclerView.Adapter<SessionAdapter.SessionViewHolder>() {
 
     class SessionViewHolder(val binding: ItemSessionBinding) : RecyclerView.ViewHolder(binding.root)
 
@@ -26,18 +29,43 @@ class SessionAdapter(
     override fun onBindViewHolder(holder: SessionViewHolder, position: Int) {
         val session = sessions[position]
 
-        if (showJoinButton) {
-            holder.binding.btnJoin.visibility = View.VISIBLE
-        } else {
-            holder.binding.btnJoin.visibility = View.GONE
-        }
-
         holder.binding.apply {
             tvItemTitle.text = session.title
             tvItemSubject.text = session.subject
             tvItemDate.text = session.date
             tvItemTime.text = session.time
             tvItemLocation.text = session.placeName
+
+            if (session.photoPath.isNotEmpty()) {
+                try {
+                    val imageUri = android.net.Uri.parse(session.photoPath)
+                    ivPlace.setImageURI(imageUri)
+                } catch (e: Exception) {
+                    ivPlace.setBackgroundColor(android.graphics.Color.parseColor("E0E0E0"))
+                }
+            } else {
+                ivPlace.setBackgroundColor(android.graphics.Color.parseColor("E0E0E0"))
+                }
+
+            layoutActionExplore.visibility = View.GONE
+            layoutActionCreator.visibility = View.GONE
+            layoutActionMine.visibility = View.GONE
+
+            when(sessionType){
+
+                "EXPLORE" -> {
+                    layoutActionExplore.visibility = View.VISIBLE
+                }
+
+                "CREATED" -> {
+                    layoutActionCreator.visibility = View.VISIBLE
+                }
+
+                "JOINED" -> {
+                    layoutActionMine.visibility = View.VISIBLE
+                }
+
+            }
 
             btnJoin.setOnClickListener {
 
@@ -74,6 +102,8 @@ class SessionAdapter(
                         session.id
                     )
 
+                    notifyItemChanged(position)
+
                     val result = dbHelper.addNotification(
                         userId,
                         "You joined ${session.title}",
@@ -92,6 +122,21 @@ class SessionAdapter(
                         android.widget.Toast.LENGTH_SHORT
                     ).show()
                 }
+            }
+            btnEdit.setOnClickListener {
+                onEditClicked?.invoke(session)
+            }
+
+            btnDelete.setOnClickListener {
+                onDeleteClicked?.invoke(session)
+            }
+
+            btnDetails.setOnClickListener {
+                onDetailsClicked?.invoke(session)
+            }
+
+            btnLeave.setOnClickListener {
+                onLeaveClicked?.invoke(session)
             }
         }
     }

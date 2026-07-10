@@ -92,7 +92,7 @@ class LoginFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null // Disarankan untuk menghindari memory leak pada fragment binding
+        _binding = null // untuk mencegah memory leak
     }
 
 

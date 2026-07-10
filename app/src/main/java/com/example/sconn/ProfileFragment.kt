@@ -11,12 +11,27 @@ import com.example.sconn.databinding.FragmentProfileBinding
 import android.widget.Toast
 import android.net.Uri
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import com.example.sconn.databaseLite.DatabaseHelper
+import java.io.File
+import java.io.FileOutputStream
 
 class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
+    private fun SaveImageToInternalStorage(
+        uri: Uri,
+        userId: Int
+    ): String {
+        val inputStream = requireContext().contentResolver.openInputStream(uri)
+        val file = File(requireContext().filesDir, "profile_$userId.jpg")
+        val outputStream = FileOutputStream(file)
+        inputStream?.copyTo(outputStream)
+        inputStream?.close()
+        outputStream.close()
+        return file.absolutePath
+    }
     private var selectedPhotoUri: Uri? = null
 
     override fun onCreateView(
@@ -55,8 +70,9 @@ class ProfileFragment : Fragment() {
 
                 if (user != null) {
 
+                    val savedPath = SaveImageToInternalStorage(it, userId)
                     val updatedUser = user.copy(
-                        photoPath = it.toString()
+                        photoPath = savedPath
                     )
 
                     dbHelper.updateUser(updatedUser)
@@ -87,14 +103,36 @@ class ProfileFragment : Fragment() {
             binding.tvMajor.text = it.major
 
             if (!it.photoPath.isNullOrEmpty()) {
-                binding.ivProfile.setImageURI(
-                    Uri.parse(it.photoPath)
-                )
+                val file = File(it.photoPath)
+                if (file.exists()) {
+                    binding.ivProfile.setImageURI(
+                        Uri.fromFile(file)
+                    )
+                }
             }
         }
 
         binding.btnEditPhoto.setOnClickListener {
             pickImageLauncher.launch("image/*")
+        }
+        
+        binding.btnLogout.setOnClickListener {
+            AlertDialog.Builder(requireContext())
+                .setTitle("Logout")
+                .setMessage("Are you sure you want to log out?")
+                .setPositiveButton("Log Out") { _, _->
+                    prefs.edit().clear().apply()
+                    
+                    findNavController().navigate(
+                        R.id.loginFragment,
+                        null,
+                        androidx.navigation.NavOptions.Builder()
+                            .setPopUpTo(R.id.nav_graph, true)
+                            .build()
+                    )
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         }
 
         // Bottom Navigation
@@ -106,7 +144,6 @@ class ProfileFragment : Fragment() {
 
         binding.navPartners.setOnClickListener {
             Toast.makeText(requireContext(), "Partners clicked", Toast.LENGTH_SHORT).show()
-
             if (findNavController().currentDestination?.id != R.id.partnerListFragment) {
                 findNavController().navigate(R.id.partnerListFragment)
             }
@@ -125,7 +162,7 @@ class ProfileFragment : Fragment() {
         }
 
         binding.navProfile.setOnClickListener {
-            // Sedang berada di halaman profile
+            // ada di halaman profil
         }
 
         binding.itemSettings.setOnClickListener {

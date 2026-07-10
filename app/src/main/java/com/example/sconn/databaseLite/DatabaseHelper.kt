@@ -268,6 +268,8 @@ class DatabaseHelper private constructor(context: Context) :
             arrayOf(userId.toString())
         )
 
+        val currentUser = getUserById(userId)
+
         while (cursor.moveToNext()) {
 
             list.add(
@@ -282,7 +284,8 @@ class DatabaseHelper private constructor(context: Context) :
 
                     isRequest = false,
 
-                    imageRes = R.drawable.ic_profile
+                    imageRes = R.drawable.ic_profile,
+                    photoPath = currentUser?.photoPath
                 )
             )
         }
@@ -321,7 +324,7 @@ class DatabaseHelper private constructor(context: Context) :
 
         val cursor = db.rawQuery(
             """
-        SELECT fr.senderId, u.fullname
+        SELECT fr.senderId, u.fullname, u.photoPath
         FROM friend_requests fr
         JOIN users u
         ON fr.senderId = u.id
@@ -343,13 +346,19 @@ class DatabaseHelper private constructor(context: Context) :
                     cursor.getColumnIndexOrThrow("fullname")
                 )
 
+            val photoPath =
+                cursor.getString(
+                    cursor.getColumnIndexOrThrow("photoPath")
+                )
+
             list.add(
                 NotificationModel(
                     "$senderName sent you a study partner request",
                     "Just now",
                     true,
                     R.drawable.ic_profile,
-                    senderId
+                    senderId = senderId,
+                    photoPath = photoPath
                 )
             )
         }
@@ -606,5 +615,95 @@ class DatabaseHelper private constructor(context: Context) :
 
         cursor.close()
         return list
+    }
+
+    fun deleteSession(sessionId: Int): Int {
+
+        val db = writableDatabase
+
+        // hapus data join dulu
+        db.delete(
+            "joined_sessions",
+            "sessionId=?",
+            arrayOf(sessionId.toString())
+        )
+
+        // hapus session
+        return db.delete(
+            "sessions",
+            "id=?",
+            arrayOf(sessionId.toString())
+        )
+    }
+
+    fun leaveSession(
+        userId: Int,
+        sessionId: Int
+    ): Int {
+
+        val db = writableDatabase
+
+        return db.delete(
+            "joined_sessions",
+            "userId=? AND sessionId=?",
+            arrayOf(
+                userId.toString(),
+                sessionId.toString()
+            )
+        )
+    }
+
+    fun updateSession(session: Session): Int {
+
+        val db = writableDatabase
+
+        val values = ContentValues().apply {
+            put("title", session.title)
+            put("subject", session.subject)
+            put("date", session.date)
+            put("time", session.time)
+            put("placeName", session.placeName)
+            put("fullAddress", session.fullAddress)
+            put("location", session.location)
+            put("photoPath", session.photoPath)
+            put("description", session.description)
+        }
+
+        return db.update(
+            "sessions",
+            values,
+            "id=?",
+            arrayOf(session.id.toString())
+        )
+    }
+
+    fun getSessionById(id: Int): Session? {
+        val db = readableDatabase
+
+        val cursor = db.rawQuery(
+            "SELECT * FROM sessions WHERE id=?",
+            arrayOf(id.toString())
+        )
+
+        var session: Session? = null
+
+        if (cursor.moveToFirst()) {
+            session = Session(
+                id = cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                userId = cursor.getInt(cursor.getColumnIndexOrThrow("userId")),
+                title = cursor.getString(cursor.getColumnIndexOrThrow("title")),
+                subject = cursor.getString(cursor.getColumnIndexOrThrow("subject")),
+                date = cursor.getString(cursor.getColumnIndexOrThrow("date")),
+                time = cursor.getString(cursor.getColumnIndexOrThrow("time")),
+                placeName = cursor.getString(cursor.getColumnIndexOrThrow("placeName")),
+                fullAddress = cursor.getString(cursor.getColumnIndexOrThrow("fullAddress")),
+                location = cursor.getString(cursor.getColumnIndexOrThrow("location")),
+                photoPath = cursor.getString(cursor.getColumnIndexOrThrow("photoPath")),
+                description = cursor.getString(cursor.getColumnIndexOrThrow("description"))
+            )
+        }
+
+        cursor.close()
+        return session
     }
 }

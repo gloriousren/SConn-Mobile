@@ -172,8 +172,10 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:ignore="SmallSp" />
 
-                        <ImageView
+                        <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/iv_avatar1"
+                            app:shapeAppearanceOverlay="@style/CircleImageView"
+                            android:scaleType="centerCrop"
                             android:layout_width="70dp"
                             android:layout_height="70dp"
                             android:background="@drawable/bg_circle_yellow"
@@ -329,8 +331,10 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:ignore="SmallSp" />
 
-                        <ImageView
+                        <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/iv_avatar2"
+                            app:shapeAppearanceOverlay="@style/CircleImageView"
+                            android:scaleType="centerCrop"
                             android:layout_width="70dp"
                             android:layout_height="70dp"
                             android:background="@drawable/bg_circle_yellow"
@@ -477,8 +481,10 @@
                             app:layout_constraintTop_toTopOf="parent"
                             tools:ignore="SmallSp" />
 
-                        <ImageView
+                        <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/iv_avatar3"
+                            app:shapeAppearanceOverlay="@style/CircleImageView"
+                            android:scaleType="centerCrop"
                             android:layout_width="70dp"
                             android:layout_height="70dp"
                             android:background="@drawable/bg_circle_yellow"

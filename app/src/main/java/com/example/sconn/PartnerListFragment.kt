@@ -9,6 +9,7 @@ import com.example.sconn.databinding.FragmentPartnerListBinding
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import com.example.sconn.databaseLite.DatabaseHelper
+import android.net.Uri
 import android.content.Context
 
 class PartnerListFragment : Fragment() {
@@ -44,22 +45,56 @@ class PartnerListFragment : Fragment() {
         val users = dbHelper.getAllUsers()
             .filter { it.id != currentUserId }
 
+//        Partner 1
         if (users.size >= 1) {
+
             binding.tvName1.text = users[0].fullname
             binding.tvMajor1.text = users[0].major
             binding.tvSchool1.text = users[0].associate
+
+            if (!users[0].photoPath.isNullOrEmpty()) {
+                binding.ivAvatar1.setImageURI(
+                    Uri.parse(users[0].photoPath)
+                )
+            } else {
+                binding.ivAvatar1.setImageResource(
+                    R.drawable.ic_profile
+                )
+            }
         }
 
         if (users.size >= 2) {
+
             binding.tvName2.text = users[1].fullname
             binding.tvMajor2.text = users[1].major
             binding.tvSchool2.text = users[1].associate
+
+            if (!users[1].photoPath.isNullOrEmpty()) {
+                binding.ivAvatar2.setImageURI(
+                    Uri.parse(users[1].photoPath)
+                )
+            } else {
+                binding.ivAvatar2.setImageResource(
+                    R.drawable.ic_profile
+                )
+            }
         }
 
         if (users.size >= 3) {
+
             binding.tvName3.text = users[2].fullname
             binding.tvMajor3.text = users[2].major
             binding.tvSchool3.text = users[2].associate
+
+            if (!users[2].photoPath.isNullOrEmpty()) {
+                binding.ivAvatar3.setImageURI(
+                    Uri.parse(users[2].photoPath)
+                )
+            } else {
+                binding.ivAvatar3.setImageResource(
+                    R.drawable.ic_profile
+                )
+            }
         }
 
         if (users.size < 1) {
@@ -123,69 +158,69 @@ class PartnerListFragment : Fragment() {
                     ).show()
                 }
             }
+        }
 
+        // Elena
         binding.btnRequestElena.setOnClickListener {
 
             if (users.size >= 2) {
 
-                dbHelper.sendFriendRequest(
-                    currentUserId,
-                    users[1].id
-                )
+                if (dbHelper.isRequestAlreadySent(currentUserId, users[1].id)) {
 
-                Toast.makeText(
-                    requireContext(),
-                    "Request sent to ${users[1].fullname}",
-                    Toast.LENGTH_SHORT
-                ).show()
-            } else {
+                    Toast.makeText(
+                        requireContext(),
+                        "Request already sent",
+                        Toast.LENGTH_SHORT
+                    ).show()
 
-                dbHelper.sendFriendRequest(
-                    currentUserId,
-                    users[1].id
-                )
+                } else {
 
-                Toast.makeText(
-                    requireContext(),
-                    "Request sent to ${users[1].fullname}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    dbHelper.sendFriendRequest(
+                        currentUserId,
+                        users[1].id
+                    )
+
+                    Toast.makeText(
+                        requireContext(),
+                        "Request sent to ${users[1].fullname}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
-    }
 
+        // Jordan
         binding.btnRequestJordan.setOnClickListener {
 
             if (users.size >= 3) {
 
-                dbHelper.sendFriendRequest(
-                    currentUserId,
-                    users[2].id
-                )
+                if (dbHelper.isRequestAlreadySent(currentUserId, users[2].id)) {
 
-                Toast.makeText(
-                    requireContext(),
-                    "Request sent to ${users[2].fullname}",
-                    Toast.LENGTH_SHORT
-                ).show()
-            } else {
+                    Toast.makeText(
+                        requireContext(),
+                        "Request already sent",
+                        Toast.LENGTH_SHORT
+                    ).show()
 
-                dbHelper.sendFriendRequest(
-                    currentUserId,
-                    users[2].id
-                )
+                } else {
 
-                Toast.makeText(
-                    requireContext(),
-                    "Request sent to ${users[2].fullname}",
-                    Toast.LENGTH_SHORT
-                ).show()
+                    dbHelper.sendFriendRequest(
+                        currentUserId,
+                        users[2].id
+                    )
+
+                    Toast.makeText(
+                        requireContext(),
+                        "Request sent to ${users[2].fullname}",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+        override fun onDestroyView() {
+            super.onDestroyView()
+            _binding = null
+        }
     }
-}

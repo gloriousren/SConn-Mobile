@@ -5,5 +5,6 @@ data class NotificationModel(
     val time: String,
     val isRequest: Boolean,
     val imageRes: Int,
-    val senderId: Int = -1
+    val senderId: Int = -1,
+    val photoPath: String? = null
 )

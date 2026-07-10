@@ -78,4 +78,7 @@
         android:name="com.example.sconn.MyStudySessionFragment"
         android:label="MyStudySession" />
 
+    <action
+        android:id="@+id/action_myStudySessionFragment_to_studyPlaceDetailFragment"
+        app:destination="@id/StudyPlaceDetailFragment"/>
 </navigation>
